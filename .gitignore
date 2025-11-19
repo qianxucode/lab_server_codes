@@ -1,0 +1,19 @@
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 虚拟环境
+venv/
+.env/
+
+# 日志与中间结果
+logs/
+outputs/
+runs/
+checkpoints/
+*.log
+
+# 数据（如果你不想把数据放进git）
+data/
