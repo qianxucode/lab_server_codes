@@ -1,0 +1,32 @@
+# 大文件目录 - 不提交
+Model/
+saves/
+Data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+*.egg
+
+# 日志文件
+logs/
+*.log
+
+# 结果文件 (可选择性保留)
+results/
+
+# 临时文件
+*.tmp
+*.swp
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# 环境
+.env
+.venv/
+env/
+venv/

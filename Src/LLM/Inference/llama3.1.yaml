@@ -1,0 +1,7 @@
+# Llama-3.1-8B Inference Configuration
+# Usage: llamafactory-cli chat Src/LLM/Inference/llama3.1.yaml
+
+model_name_or_path: saves/llama3.1_vul/full/sft
+adapter_name_or_path: saves/llama3.1_vul/lora/ipo
+template: llama3
+temperature: 0.0

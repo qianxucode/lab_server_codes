@@ -2,7 +2,7 @@ import numpy as np
 from sklearn.metrics import roc_curve
 import argparse
 import json
-from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix, balanced_accuracy_score
 def process_detect_vul(value):
 
     value_small = value.lower()
@@ -73,7 +73,8 @@ def calculate_vul_det_score(predictions, ground_truth, target_fpr=0.005):
     return vds, chosen_threshold
 
 def calculate_metrics(labels, preds):
-    acc=accuracy_score(labels, preds)
+    acc = accuracy_score(labels, preds)
+    bal_acc = balanced_accuracy_score(labels, preds)  # Balanced Accuracy
     prec = precision_score(labels, preds)
     recall = recall_score(labels, preds)
     f1 = f1_score(labels, preds)
@@ -81,7 +82,7 @@ def calculate_metrics(labels, preds):
     tnr = TN/(TN+FP)
     fpr = FP/(FP+TN)
     fnr = FN/(TP+FN)
-    return round(acc,4)*100, round(prec,4)*100, \
+    return round(acc,4)*100, round(bal_acc,4)*100, round(prec,4)*100, \
         round(recall,4)*100, round(f1,4)*100, round(tnr,4)*100, \
             round(fpr,4)*100, round(fnr,4)*100
 
@@ -158,13 +159,14 @@ if __name__ == "__main__":
         pred.append(float(response_pred))
         idx += 1
     
-    test_acc, test_prec, test_recall, test_f1, test_tnr, test_fpr, test_fnr = calculate_metrics(ground_truth, pred)
+    test_acc, test_bal_acc, test_prec, test_recall, test_f1, test_tnr, test_fpr, test_fnr = calculate_metrics(ground_truth, pred)
 
     result = {
         "test_acc": test_acc,
+        "test_bal_acc": test_bal_acc,  # Balanced Accuracy
         "test_prec": test_prec,
         "test_recall": test_recall,
-        "test_f1": test_f1,
+        "test_f1": test_f1,  # F1 Score
         "test_tnr": test_tnr,
         "test_fpr": test_fpr,
         "test_fnr": test_fnr,
